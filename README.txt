@@ -1,0 +1,1 @@
+Ceci est un projet django installé python et django pour lire la page

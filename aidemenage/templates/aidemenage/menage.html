@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aide Ménagère - Service à domicile</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800"> 
+  {% load static %}
+
+  {% if messages %}
+  <div class="max-w-lg mx-auto mt-6">
+    {% for message in messages %}
+      <div class="p-4 mb-4 rounded-lg 
+                  {% if message.tags == 'success' %}bg-green-100 text-green-800
+                  {% elif message.tags == 'error' %}bg-red-100 text-red-800
+                  {% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+  <!-- Header -->
+  <header class="bg-white shadow-md fixed w-full z-50">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+      <div class="flex items-center space-x-2"> 
+        <img src="{% static 'aidemenage/images/LOGO.jpg'%}" alt="LOGO" class="h-12 w-13 object-contain">
+        <span class="text-2xl font-bold text-blue-600"> Aidemenage </span>
+      </div>
+      <nav class="space-x-6 hidden md:flex">
+        <a href="#services" class="hover:text-blue-600">Services</a>
+        <a href="#avantages" class="hover:text-blue-600">Avantages</a>
+        <a href="#temoignages" class="hover:text-blue-600">Temoignages</a>
+        <a href="#inscription" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">S’inscrire</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-blue-50 pt-28 pb-20 text-center">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4">Votre aide ménagère à domicile</h2>
+    <p class="text-lg text-gray-600 mb-6">Réservez en quelques clics une aide fiable et disponible.</p>
+    <a href="#inscription" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Demander maintenant</a>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-7xl mx-auto py-16 px-6">
+    <h3 class="text-3xl font-bold text-center mb-10">Nos Services</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white p-6 shadow rounded-xl text-center">
+        <h4 class="text-xl font-semibold mb-2">Ménage</h4>
+        <p>Un intérieur toujours propre avec nos aides qualifiées.</p>
+      </div>
+      <div class="bg-white p-6 shadow rounded-xl text-center">
+        <h4 class="text-xl font-semibold mb-2">Repassage</h4>
+        <p>Des vêtements impeccables et bien repassés.</p>
+      </div>
+      <div class="bg-white p-6 shadow rounded-xl text-center">
+        <h4 class="text-xl font-semibold mb-2">Babysitting</h4>
+        <p>Des nounous expérimentées pour vos enfants.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avantages -->
+  <section id="avantages" class="bg-blue-600 text-white py-16 px-6">
+    <h3 class="text-3xl font-bold text-center mb-10">Pourquoi nous choisir ?</h3>
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto text-center">
+      <div>
+        <h4 class="text-xl font-semibold mb-2">Fiabilité</h4>
+        <p>Des aides de confiance, vérifiées et ponctuelles.</p>
+      </div>
+      <div>
+        <h4 class="text-xl font-semibold mb-2">Rapidité</h4>
+        <p>Réservez en ligne en moins de 5 minutes.</p>
+      </div>
+      <div>
+        <h4 class="text-xl font-semibold mb-2">Prix attractifs</h4>
+        <p>Des tarifs transparents, sans mauvaise surprise.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Témoignages -->
+  <section id="temoignages" class="max-w-6xl mx-auto py-16 px-6">
+    <h3 class="text-3xl font-bold text-center mb-10">Ce que disent nos clients</h3>
+    <div class="grid md:grid-cols-2 gap-8">
+      <blockquote class="bg-white shadow p-6 rounded-xl">
+        <p>"Service impeccable ! Mon appartement est nickel chaque semaine."</p>
+        <footer class="mt-4 font-semibold">– Aissatou K.</footer>
+      </blockquote>
+      <blockquote class="bg-white shadow p-6 rounded-xl">
+        <p>"Très pratique pour réserver rapidement une aide de confiance."</p>
+        <footer class="mt-4 font-semibold">– Mamadou D.</footer>
+      </blockquote>
+    </div>
+  </section>
+  <!-- Formulaire d'inscription -->
+  <section id="inscription" class="bg-gray-100 py-16 px-6">
+    <h3 class="text-3xl font-bold text-center mb-10">Inscrivez-vous maintenant</h3>
+    <form action="{% url 'ajouter' %}" method="POST" class="max-w-lg mx-auto bg-white shadow p-8 rounded-xl space-y-4">
+      {%csrf_token%}
+      <input type="text" name="nom" placeholder="Votre nom" required class="w-full p-3 border rounded-lg">
+      <input type="text" name="prenom" placeholder="Votre prenom" required class="w-full p-3 border rounded-lg">
+      <input type="email" name="email" placeholder="Votre email" required class="w-full p-3 border rounded-lg">
+      <input type="adresse" name="adresse" placeholder="Votre adresse" required class="w-full p-3 border rounded-lg">
+      <input type="tel" name="telephone" placeholder="Votre téléphone" required class="w-full p-3 border rounded-lg">
+      
+      <button type="submit" class="w-full px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Envoyer ma demande</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-6 text-center">
+    <p>&copy; 2025 AideMénage - Tous droits réservés.</p>
+  </footer>
+
+</body>
+</html>
